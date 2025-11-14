@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Small custom styles copied from original */
+:root{
+  --gold-darkest: #7A56007;
+  --gold-medium: #A97C09;
+  --gold-lightest: #B89232;
+}
+.card{
+  @apply bg-white rounded-lg p-6 shadow-sm;
+}
+.btn-primary{
+  background-color: #A97C09;
+  color: white;
+}
