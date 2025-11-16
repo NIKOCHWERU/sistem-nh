@@ -5,12 +5,12 @@ import { useAuth } from "../context/AuthContext";
 const menu = [
   { to: "/", label: "Dashboard", icon: "tabler:home" },
   { to: "/calendar", label: "Kalender", icon: "tabler:calendar-event" },
+  { to: "/jadwal", label: "Jadwal", icon: "tabler:file-pencil" },
   { to: "/tasks", label: "Tugas", icon: "tabler:checklist" },
-  { to: "/projects", label: "Proyek", icon: "tabler:folders" },
+  { to: "/projects", label: "Retainer", icon: "tabler:building-community" },
   { to: "/team", label: "Tim", icon: "tabler:users-group" },
   { to: "/announcements", label: "Pengumuman", icon: "tabler:alert-circle" },
   { to: "/employees", label: "Karyawan", icon: "tabler:users" },
-  { to: "/settings", label: "Pengaturan", icon: "tabler:settings" },
 ];
 
 export default function Sidebar({ collapsed, setCollapsed, isMobile, mobileOpen, setMobileOpen, onLogout }) {
@@ -63,7 +63,7 @@ export default function Sidebar({ collapsed, setCollapsed, isMobile, mobileOpen,
         </div>
 
         {/* Menu */}
-        <nav className="px-2 py-4 flex flex-col gap-1 overflow-y-auto h-[calc(100%-220px)]">
+        <nav className="px-2 py-4 flex flex-col gap-1 overflow-y-auto h-[calc(100%-130px)]">
           {menu.map((m) => (
             <NavLink
               key={m.to}
@@ -81,7 +81,19 @@ export default function Sidebar({ collapsed, setCollapsed, isMobile, mobileOpen,
           ))}
 
           <hr className="my-4 border-gray-200" />
-
+          <NavLink
+              key="/settings"
+              to="/settings"
+              className={({ isActive }) =>
+                `flex items-center transition-colors duration-150 rounded-md px-3 py-2 ${
+                  collapsed ? "justify-center" : "justify-start gap-3"
+                } ${isActive ? "bg-[#C4A747] text-white font-semibold shadow-sm" : "text-gray-700 hover:bg-[#F8F7F2] hover:text-[#A97C09]"}`
+              }
+              onClick={() => isMobile && setMobileOpen(false)}
+            >
+              <span className="iconify text-lg" data-icon="tabler:settings"/>
+              {!collapsed && <span>Pengaturan</span>}
+            </NavLink>
           <button
             onClick={onLogout}
             className={`flex items-center text-red-600 hover:bg-gray-100 rounded-md px-3 py-2 transition-colors ${

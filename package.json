@@ -9,11 +9,15 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-   "predeploy": "npm run build",
-  "deploy": "gh-pages -d dist -r https://github.com/NIKOCHWERU/sistem-nh.git"
-
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist -r https://github.com/NIKOCHWERU/sistem-nh.git"
   },
   "dependencies": {
+    "@fullcalendar/core": "^6.1.19",
+    "@fullcalendar/daygrid": "^6.1.19",
+    "@fullcalendar/interaction": "^6.1.19",
+    "@fullcalendar/react": "^6.1.19",
+    "@fullcalendar/timegrid": "^6.1.19",
     "@tailwindcss/vite": "^4.1.17",
     "date-fns": "^4.1.0",
     "firebase": "^12.5.0",

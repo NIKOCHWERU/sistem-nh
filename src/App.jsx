@@ -14,6 +14,7 @@ import Employees from "./pages/Employees";
 import Announcements from "./pages/Announcements";
 import AnnouncementDetail from "./pages/AnnouncementDetail";
 import CalendarPage from "./pages/CalendarPage";
+import Jadwal from "./pages/Jadwal";
 import Settings from "./pages/Settings";
 
 function AppShell() {
@@ -43,8 +44,9 @@ function AppShell() {
   const pageTitles = {
     "/": "Dashboard",
     "/calendar": "Kalender",
+    "/jadwal": "Jadwal",
     "/tasks": "Tugas",
-    "/projects": "Proyek",
+    "/projects": "Retainer",
     "/team": "Tim",
     "/announcements": "Pengumuman",
     "/employees": "Karyawan",
@@ -79,6 +81,7 @@ function AppShell() {
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/calendar" element={<CalendarPage />} />
+            <Route path="/jadwal" element={<Jadwal />} />
             <Route path="/tasks" element={<Tasks />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/team" element={<Team />} />
